@@ -1,0 +1,24 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases SQLite (données locales) — jamais versionnées
+*.db
+*.db-journal
+*.sqlite3
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Secrets (clé Mistral, etc.) — jamais commités. Seul .env.example l'est.
+.env
+.env.*
+!.env.example
+
+# Divers
+.DS_Store
+*.log

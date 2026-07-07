@@ -1,0 +1,21 @@
+# docker-compose.yml — Lancement tout-en-un de Mission Control.
+#
+#   docker compose up --build
+#
+# - le frontend est construit puis servi par FastAPI sur le port 8000 ;
+# - la base SQLite vit dans le volume nommé `mc_data` (survit aux redémarrages) ;
+# - la clé Mistral est transmise si elle existe dans votre environnement
+#   (sinon l'application fonctionne sans coach).
+services:
+  mission-control:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - mc_data:/app/data
+    environment:
+      # ${VAR:-} = utilise la variable de l'hôte si présente, vide sinon.
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
+
+volumes:
+  mc_data:
